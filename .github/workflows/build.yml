@@ -1,0 +1,32 @@
+name: Build Windows plugin
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Configure
+        run: cmake -B build -A x64
+
+      - name: Build
+        run: cmake --build build --config Release --target Postrec_VST3 Postrec_Standalone --parallel
+
+      - name: Package
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path out | Out-Null
+          Copy-Item -Recurse build/Postrec_artefacts/Release/VST3/Postrec.vst3 out/
+          Copy-Item build/Postrec_artefacts/Release/Standalone/Postrec.exe out/
+          Copy-Item INSTALL.txt out/
+
+      - name: Upload
+        uses: actions/upload-artifact@v4
+        with:
+          name: Postrec-Windows
+          path: out/

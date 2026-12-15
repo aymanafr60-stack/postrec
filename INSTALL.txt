@@ -1,0 +1,34 @@
+POSTREC v0.1 — post-amp cleanup for low-tuned djent guitars
+
+INSTALL (VST3)
+1. Close FL Studio.
+2. Copy the whole "Postrec.vst3" folder into:
+   C:\Program Files\Common Files\VST3
+   (replace the old one if it's there)
+3. Open FL Studio -> Options -> Manage plugins -> Find more plugins (or "Start scan").
+4. Postrec appears under Effects.
+
+WHERE IT GOES
+Put it right AFTER Neural DSP on each rhythm guitar track. It does not replace the amp:
+it cleans up what comes out of it. (Same settings on all four rhythm tracks if you quad-track.)
+
+THE RACK, TOP TO BOTTOM
+- STYLE / SONG: two preset banks. Arrows step through the bank; click the screen for the full list.
+  The line under the screen says what the preset is for (song presets include a Neural tip).
+- TUNING 8 / 7 / 6: moves CHUG and MUD to where your guitar's problem areas are.
+  8 = 8-string drop E, 7 = 7-string B standard, 6 = 6-string drop A.
+- TIGHT: high-pass, 40-140 Hz. Clears the sub so the bass guitar owns it.
+- CHUG: only dips the low end when a palm mute blooms. Open notes stay full.
+  The meter shows how much it is cutting (1 dB per segment). It learns your riff's balance over
+  a few seconds, so give it a bar or two before judging.
+- MUD: wide cut in the boxy low-mids.
+- FIZZ: rounds off the top end and dips harsh peaks around 4.5 kHz.
+- OUTPUT: level knob + VU meter. AUTO (on by default) makes up for what the EQ removes,
+  so turning knobs doesn't trick your ears by changing the volume.
+- BYPASS on each unit: switches that unit off (button pressed in, red text, light off).
+
+TIPS
+- Double-click any knob to reset it. Hold and drag up/down to turn; the value shows while you drag.
+- Drag the bottom-right corner to resize the window.
+- Judge it with the full mix playing, not solo.
+- v0.1 knob ranges and presets are first guesses. Tell Claude what sounds off and they'll be retuned.
