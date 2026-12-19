@@ -169,7 +169,7 @@ struct DynamicBand
 // ------------------------------------------------------------------ settings coming from the plugin's knobs
 struct Settings
 {
-    int tuning = 0; // 0 = 8-string drop E, 1 = 6-string drop A, 2 = 6-string drop B, 3 = 6-string drop C
+    int tuning = 0; // 0 = 8-string drop E, 1 = 6 drop A, 2 = 6 drop B, 3 = 6 drop C, 4 = 6-string E standard
     float tight = 0.5f, chug = 0.5f, mud = 0.3f, fizz = 0.3f; // 0..1
     float outDb = 0.0f;
     bool tightOn = true, chugOn = true, mudOn = true, fizzOn = true, autoGain = true;
@@ -184,11 +184,13 @@ public:
     // knob 0..1 -> 40..140 Hz
     static float tightHz (float t) { return 40.0f * std::pow (3.5f, t); }
     // how much higher the problem areas sit for each tuning: lowest note vs. 8-string drop E (E1, 41.2 Hz)
-    // drop A = A1 55.0 Hz, drop B = B1 61.7 Hz, drop C = C2 65.4 Hz
+    // drop A = A1 55.0 Hz, drop B = B1 61.7 Hz, drop C = C2 65.4 Hz.
+    // E standard (E2 82.4 Hz) would land the chug band at 280 Hz, which is above where a
+    // standard-tuned palm mute actually blooms, so it is held back to ~240 Hz.
     static float tuningFactor (int t)
     {
-        static const float f[] = { 1.0f, 55.00f / 41.20f, 61.74f / 41.20f, 65.41f / 41.20f };
-        return f[t < 0 || t > 3 ? 0 : t];
+        static const float f[] = { 1.0f, 55.00f / 41.20f, 61.74f / 41.20f, 65.41f / 41.20f, 1.7f };
+        return f[t < 0 || t > 4 ? 0 : t];
     }
     static float chugHz (int tuning) { return 140.0f * tuningFactor (tuning); }
     static float mudHz (int tuning) { return 380.0f * std::sqrt (tuningFactor (tuning)); }
