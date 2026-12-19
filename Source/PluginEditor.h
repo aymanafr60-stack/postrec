@@ -117,7 +117,7 @@ private:
     std::unique_ptr<juce::ButtonParameterAttachment> abTight, abChug, abMud, abFizz, abAuto;
 
     PlateButton tabStyle, tabSong, prev, next;
-    PlateButton tune8, tune7, tune6;
+    PlateButton tuneE, tuneA, tuneB, tuneC;
     Lcd lcd;
     GrMeter gr;
     VuMeter vu;

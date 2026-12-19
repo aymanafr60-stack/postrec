@@ -21,7 +21,7 @@ static const Preset kPresets[] = {
 
     { "MESHUGGAH-ISH",   1,  0, 0.60f, 0.70f, 0.15f, 0.40f, true,  "Neural: tight high-gain amp + boost (Fortin-style if you have it). Mids forward, less gain than you think." },
     { "MONUMENTS-ISH",   1, -1, 0.65f, 0.75f, 0.40f, 0.35f, true,  "Neural: modern Rectifier-style amp, boost on. Bright and percussive." },
-    { "SLIPKNOT 99-ISH", 1,  2, 0.25f, 0.10f, 0.00f, 0.20f, true,  "6-string in drop A. Neural: thick high-gain, little boost, keep the dirt." },
+    { "SLIPKNOT 99-ISH", 1,  1, 0.25f, 0.10f, 0.00f, 0.20f, true,  "6-string in drop A. Neural: thick high-gain, little boost, keep the dirt." },
 };
 
 static constexpr int kNumPresets = (int) (sizeof (kPresets) / sizeof (kPresets[0]));

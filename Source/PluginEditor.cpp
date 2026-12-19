@@ -383,7 +383,7 @@ RackView::RackView (PostrecProcessor& p)
       bMud (fonts, "BYPASS", PlateButton::Style::bypass), bFizz (fonts, "BYPASS", PlateButton::Style::bypass),
       bAuto (fonts, "AUTO", PlateButton::Style::litWhenOn),
       tabStyle (fonts, "STYLE"), tabSong (fonts, "SONG"), prev (fonts, {}), next (fonts, {}),
-      tune8 (fonts, "8"), tune7 (fonts, "7"), tune6 (fonts, "6"),
+      tuneE (fonts, "E"), tuneA (fonts, "A"), tuneB (fonts, "B"), tuneC (fonts, "C"),
       lcd (fonts, p), vu (fonts)
 {
     using namespace layout;
@@ -473,8 +473,8 @@ RackView::RackView (PostrecProcessor& p)
     prev.setArrow (-1);
     next.setArrow (1);
     prev.setBounds (100, 154, 44, 48);
-    lcd.setBounds (152, 154, 400, 44);
-    next.setBounds (560, 154, 44, 48);
+    lcd.setBounds (152, 154, 380, 44);
+    next.setBounds (540, 154, 44, 48);
     prev.onClick = [this] { stepPreset (-1); };
     next.onClick = [this] { stepPreset (1); };
     lcd.onPresetChosen = [this] { refreshSelectors(); };
@@ -482,12 +482,12 @@ RackView::RackView (PostrecProcessor& p)
     addAndMakeVisible (lcd);
     addAndMakeVisible (next);
 
-    PlateButton* tunes[] = { &tune8, &tune7, &tune6 };
-    const char* subs[] = { "DROP E", "B STD", "DROP A" };
-    for (int i = 0; i < 3; ++i)
+    PlateButton* tunes[] = { &tuneE, &tuneA, &tuneB, &tuneC };
+    const char* subs[] = { "8 STR", "6 STR", "6 STR", "6 STR" };
+    for (int i = 0; i < 4; ++i)
     {
         tunes[i]->setSubText (subs[i]);
-        tunes[i]->setBounds (620 + i * 62, 140, 56, 52);
+        tunes[i]->setBounds (598 + i * 52, 140, 46, 52);
         tunes[i]->onClick = [this, i]
         {
             if (auto* t = proc.apvts.getParameter ("tuning"))
@@ -538,14 +538,15 @@ void RackView::refreshSelectors()
         tabStyle.setLit (tab == 0);
         tabSong.setLit (tab == 1);
         lcd.repaint();
-        repaint (96, 202, 512, 34); // hint text
+        repaint (96, 202, 500, 34); // hint text
     }
     if (tuning != shownTuning)
     {
         shownTuning = tuning;
-        tune8.setLit (tuning == 0);
-        tune7.setLit (tuning == 1);
-        tune6.setLit (tuning == 2);
+        tuneE.setLit (tuning == 0);
+        tuneA.setLit (tuning == 1);
+        tuneB.setLit (tuning == 2);
+        tuneC.setLit (tuning == 3);
     }
 }
 
@@ -590,7 +591,7 @@ void RackView::paint (Graphics& g)
     g.drawText ("POSTREC", Rectangle<float> (40, 24, 400, 36), Justification::centredLeft, false);
     g.setColour (Colour (0xffaea99e));
     g.setFont (fonts.small (10.0f, 0.16f));
-    g.drawText (String::fromUTF8 ("8-STRING POST-AMP CLEANUP \xc2\xb7 V0.1"), Rectangle<float> (41, 60, 400, 16), Justification::centredLeft, false);
+    g.drawText (String::fromUTF8 ("8-STRING POST-AMP CLEANUP \xc2\xb7 V0.2"), Rectangle<float> (41, 60, 400, 16), Justification::centredLeft, false);
     drawLed (g, 792, 67, true);
     g.setColour (Colour (0xffd8d2c4));
     g.setFont (fonts.small (10.0f, 0.16f));
@@ -606,10 +607,10 @@ void RackView::paint (Graphics& g)
     // top unit
     drawPlate (g, Rectangle<float> (rackX, (float) topY, rackW, (float) topH), 101);
     g.setFont (fonts.small (12.0f, 0.12f));
-    engraved (g, "TUNING", Rectangle<float> (620, 118, 180, 16), Justification::centred, plateText);
+    engraved (g, "DROP TUNING", Rectangle<float> (598, 118, 202, 16), Justification::centred, plateText);
     g.setColour (plateSub);
     g.setFont (fonts.body (12.0f));
-    g.drawFittedText (kPresets[proc.getPresetIndex()].hint, Rectangle<int> (100, 206, 504, 30), Justification::topLeft, 2, 1.0f);
+    g.drawFittedText (kPresets[proc.getPresetIndex()].hint, Rectangle<int> (100, 206, 484, 30), Justification::topLeft, 2, 1.0f);
 
     // control units
     for (size_t i = 0; i < units.size(); ++i)

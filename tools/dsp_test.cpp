@@ -83,7 +83,7 @@ int main()
     int fails = 0;
     auto check = [&] (bool ok, const char* what) { std::printf ("%s  %s\n", ok ? "ok  " : "FAIL", what); if (! ok) ++fails; };
 
-    for (int tuning = 0; tuning < 3; ++tuning)
+    for (int tuning = 0; tuning < 4; ++tuning)
     {
         Chain ch;
         Settings off; off.tuning = tuning; off.chug = 0.0f; off.autoGain = false; off.tightOn = off.mudOn = off.fizzOn = false;

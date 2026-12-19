@@ -1,4 +1,4 @@
-POSTREC v0.1 — post-amp cleanup for low-tuned djent guitars
+POSTREC v0.2 — post-amp cleanup for low-tuned djent guitars
 
 INSTALL (VST3)
 1. Close FL Studio.
@@ -15,8 +15,8 @@ it cleans up what comes out of it. (Same settings on all four rhythm tracks if y
 THE RACK, TOP TO BOTTOM
 - STYLE / SONG: two preset banks. Arrows step through the bank; click the screen for the full list.
   The line under the screen says what the preset is for (song presets include a Neural tip).
-- TUNING 8 / 7 / 6: moves CHUG and MUD to where your guitar's problem areas are.
-  8 = 8-string drop E, 7 = 7-string B standard, 6 = 6-string drop A.
+- DROP TUNING E / A / B / C: moves CHUG and MUD to where your guitar's problem areas are.
+  E = 8-string drop E, A / B / C = 6-string drop A / drop B / drop C.
 - TIGHT: high-pass, 40-140 Hz. Clears the sub so the bass guitar owns it.
 - CHUG: only dips the low end when a palm mute blooms. Open notes stay full.
   The meter shows how much it is cutting (1 dB per segment). It learns your riff's balance over
@@ -31,4 +31,4 @@ TIPS
 - Double-click any knob to reset it. Hold and drag up/down to turn; the value shows while you drag.
 - Drag the bottom-right corner to resize the window.
 - Judge it with the full mix playing, not solo.
-- v0.1 knob ranges and presets are first guesses. Tell Claude what sounds off and they'll be retuned.
+- Knob ranges and presets are first guesses. Tell Claude what sounds off and they'll be retuned.

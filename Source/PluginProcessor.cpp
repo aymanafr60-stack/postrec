@@ -32,7 +32,7 @@ juce::AudioProcessorValueTreeState::ParameterLayout PostrecProcessor::createLayo
     const auto& d = kPresets[0]; // defaults = DJENT TIGHT
 
     l.add (std::make_unique<AudioParameterChoice> (ParameterID { "tuning", 1 }, "Tuning",
-        StringArray { "8-string drop E", "7-string B standard", "6-string drop A" }, 0));
+        StringArray { "8-string drop E", "6-string drop A", "6-string drop B", "6-string drop C" }, 0));
 
     l.add (std::make_unique<AudioParameterFloat> (ParameterID { "tight", 1 }, "Tight", NormalisableRange<float> (0.0f, 1.0f), d.tight,
         AudioParameterFloatAttributes().withStringFromValueFunction ([] (float v, int)
@@ -66,7 +66,7 @@ bool PostrecProcessor::isBusesLayoutSupported (const BusesLayout& layouts) const
 pr::Settings PostrecProcessor::readSettings() const
 {
     pr::Settings s;
-    s.tuning = juce::jlimit (0, 2, (int) pTuning->load());
+    s.tuning = juce::jlimit (0, 3, (int) pTuning->load());
     s.tight = pTight->load();
     s.chug = pChug->load();
     s.mud = pMud->load();
